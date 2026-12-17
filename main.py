@@ -1,19 +1,34 @@
 #!/usr/bin/env python3
-"""Save the Burnt Rice: A Three-Step Kitchen Rescue entry.
+"""Burnt rice rescue entry, rebuilt during the open window.
 
-Exactly three numbered steps, one action each: separate the unburnt
-rice, let white bread absorb the smoke for 5 minutes, finish with
-1 tsp lemon juice. Prints the line and writes /output/entry.txt.
-Entry prepared after the competition opened.
+Three numbered moves only: rescue the clean top layer, let bread
+pull out the smoke, then brighten the grains with lemon.
 Revised in the competition window.
 """
 import os
-LINE = "1) Spoon the unburnt top rice into a clean bowl. 2) Press 1 slice of white bread on top and cover for 5 minutes. 3) Remove bread, fluff with 1 tsp lemon juice."
-def main() -> None:
-    assert 1 <= len(LINE) <= 280, len(LINE)
-    print(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+
+ENTRY_TEXT = "1) Spoon the unburnt top rice into a clean bowl. 2) Press 1 slice of white bread on top and cover for 5 minutes. 3) Remove bread, fluff with 1 tsp lemon juice."
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def check_length(text):
+    if not 1 <= len(text) <= 280:
+        raise ValueError(len(text))
+    return text
+
+
+def save_entry(text):
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(text + "\n")
+
+
+def run():
+    # Separate first: stirring would spread the burnt flavour everywhere.
+    checked = check_length(ENTRY_TEXT)
+    print(checked)
+    save_entry(checked)
+
+
 if __name__ == "__main__":
-    main()
+    run()
